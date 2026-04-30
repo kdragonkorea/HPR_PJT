@@ -11,14 +11,18 @@ import {
   SLIDE_NOTE_PANEL_TITLE_ROW,
   SLIDE_NOTE_PANEL_UL,
 } from "@/lib/recent-slide-note-panel-layout";
-import { NOTE3_TITLE_PROMPT_EXAMPLE_MD } from "@/lib/note3-title-prompt-example-md";
 import { GREETING_MESSAGES_STRUCTURE_PREVIEW_JSON } from "@/lib/recent-greeting-messages-structure-preview";
+import { RESERVATION_BASED_PERSONALIZED_RECOMMENDATION_PROMPT_MD } from "@/lib/reservation-based-personalized-recommendation-prompt-md";
+import { RECENT_THIRD_BLOCK_FIXED_SUBTITLE_BODY } from "@/lib/recent-sheet-copy";
 
 /**
  * 바텀시트 확장 스크롤 내 UI 구역(도형 3~11번)과 동일 번호의 우측 기획 노트.
  * 제목은 ‘첫/두/세 번째 추천’ 타이틀·설명·캐러셀 순으로 정렬합니다.
  * 좌측 실제 UI/UX는 변경하지 않고, 설명만 매핑합니다.
  */
+const COLLAB_FILTERING_PLANNING_INTENT =
+  "기획의도: 개인화 상품을 과거, 직전, 현재의 3개 시점으로 구분해 고객의 관심사를 입체적으로 파악하고, 시점별 맥락에 맞는 다양한 추천 상품을 제공하는 것을 목표로 합니다.";
+
 const SHEET_REGION_COPY: Record<
   number,
   { title: string; body: string }
@@ -259,8 +263,7 @@ const SUBTITLE_POLICY_ITEMS_LEGACY: { label: string; body: ReactNode }[] = [
     label: "예시1",
     body: (
       <>
-        11개월 전 친구들과 함께한 백두산 여행은 어떠셨나요? 다시 찾아주신
-        백두산에서 성인 여덟 분과 함께 합리적인 패키지 여행을 즐겨보세요.
+        후쿠오카 내 효율적인 이동 수단과 유럽 3개국 패키지 상품의 가격 및 구성을 비교하며, 여행의 실용성과 만족도를 동시에 추구하는 중이시군요. 상품을 추천해드릴까요?
       </>
     ),
   },
@@ -268,8 +271,7 @@ const SUBTITLE_POLICY_ITEMS_LEGACY: { label: string; body: ReactNode }[] = [
     label: "예시2",
     body: (
       <>
-        11개월 전 가족과 함께한 코타키나발루 여행은 어떠셨나요? 다시 찾아주신
-        코타키나발루에서 합리적인 3박 패키지로 소중한 추억을 이어가세요.
+        오사카 지역의 유니버설 스튜디오 재팬과 온천을 포함한 가족 여행 상품을 비교하며, 쇼핑 없는 합리적인 패키지를 찾는 실속형 가족 여행을 계획중이시네요. 상품을 추천해드릴까요?
       </>
     ),
   },
@@ -283,7 +285,7 @@ const SUBTITLE_POLICY_ITEMS_NOTE_4: { label: string; body: ReactNode }[] = [
   },
   {
     label: "",
-    body: "AI는 인사말을 제외하고, 과거 예약 이력을 바탕으로 한 안내 문장만 작성합니다.",
+    body: "인사말 다음 문장은 과거 예약 이력을 바탕으로 한 안내 문장만 작성합니다.",
   },
   {
     label: "",
@@ -302,54 +304,30 @@ const SUBTITLE_POLICY_ITEMS_NOTE_4: { label: string; body: ReactNode }[] = [
 /** 노트 10 — 세번째 추천 서브타이틀 정책 */
 const SUBTITLE_POLICY_ITEMS_NOTE_10: { label: string; body: ReactNode }[] = [
   {
-    label: "목적",
-    body: "사용자의 현재 관심사를 해석·설명하고 추천 맥락을 강화",
-  },
-  {
-    label: "길이",
-    body: "약 100자 내외",
-  },
-  {
-    label: "데이터 기준",
-    body: "최근 본 상품(클릭 로그) 기반",
-  },
-  {
-    label: "데이터 특성",
-    body: "최신 행동 반영을 위한 실시간 데이터 활용",
-  },
-  {
-    label: "생성 방식",
-    body: "최근 본 최대 3개 상품의 주요 속성을 LLM으로 자연스럽게 요약",
-  },
-  {
-    label: "데이터 갱신",
-    body: "사용자 행동 발생 시 실시간 갱신",
-  },
-  {
-    label: "표현 원칙",
-    body: "부드러운 안내형 문장 사용",
-  },
-  {
-    label: "표현 원칙",
-    body: "단정적 표현 대신 완곡한 표현 사용 (예: ~선호하시는 것 같아요)",
-  },
-  {
-    label: "표현 원칙",
-    body: "지역, 가격대, 테마 등 핵심 관심사 중심으로 구성",
-  },
-  {
-    label: "표현 원칙",
-    body: "과도한 마케팅/광고 톤 지양",
-  },
-  {
-    label: "예시",
-    body: "최근 도심 접근성과 가성비 숙소를 중심으로 보셔서 비슷한 상품을 추천드려요",
-  },
-  {
-    label: "예시",
-    body: "자연 경관과 휴식을 고려한 여행을 주로 보셔서 여유로운 상품을 모아봤어요",
+    label: "고정 노출",
+    body: RECENT_THIRD_BLOCK_FIXED_SUBTITLE_BODY,
   },
 ];
+
+/** 노트 5·11 — 상품 정책(첫·세 번째 추천 가로 캐러셀) */
+const PRODUCT_POLICY_BULLETS_DEFAULT = [
+  "검색홈 서비스와 동일 구조로 생략합니다.",
+] as const;
+
+/** 노트 8 — 상품 정책(두 번째 추천 캐러셀, Phase 1 동일·변경점) */
+const PRODUCT_POLICY_BULLETS_NOTE_8 = [
+  "상품추천 에이전트는 서브타이틀 내용을 기반으로 ‘초개인화 Phase 1’에서 ‘추천 에이전트’를 기반으로 상품을 제공합니다. (Phase1 동일)",
+  "Phase1 변경되는점은 사용자가 로그인을 기준으로 사용자가 방문한 시점을 기준으로 작동합니다.",
+] as const;
+
+/** 노트 9 — 세 번째 추천 타이틀 정책(협업 필터링·최근 클릭 도시) */
+const TITLE_POLICY_NOTE_9_BULLETS = [
+  "최근 클릭한 상품의 도시명을 중심으로, 사용자의 관심 맥락이 드러나는 25자 이내 개인화 추천 타이틀을 생성합니다.",
+  "예시1: 방금 본 {지역} 여행 추천",
+  "예시2: {지역} 여행 이어보기",
+  "예시3: 관심 보인 {지역} 상품 추천",
+  "예시4: 좀전에 찾아보신 {지역} 상품!",
+] as const;
 
 function SubtitlePolicyBody({
   items,
@@ -385,22 +363,29 @@ const TITLE_POLICY_ITEMS: { label: string; body: ReactNode }[] = [
   },
   {
     label: "구성 방식",
-    body: "시간 + 행동 + 대상",
+    body: "시간 + 지역 + 행동",
   },
   {
     label: "데이터 기준",
-    body: "방문 직전 행동 로그 (검색/클릭 우선)",
+    body: "방문 직전 행동 로그 (검색/클릭/탐색 등)",
   },
   {
     label: "표현 원칙",
     body: "25자 이내, 직관적 문장, 자연스러운 대화형 톤, 느낌표 1회 허용",
   },
   {
-    label: "예시",
+    label: "예시1",
     body: (
       <>
-        &ldquo;어제 오사카 호텔을 보셨네요!&rdquo;, &ldquo;3일 전 제주 여행을
-        찾으셨군요!&rdquo;
+        &ldquo;어제 오사카 호텔을 보셨네요!&rdquo;
+      </>
+    ),
+  },
+  {
+    label: "예시2",
+    body: (
+      <>
+        &ldquo;3일 전 제주 여행을 찾으셨군요!&rdquo;
       </>
     ),
   },
@@ -457,67 +442,8 @@ function TitlePolicyBody({
   );
 }
 
-/** 타이틀 정책 — 「프롬프트 예시」에서 펼쳐 보는 마크다운 원문 */
-const TITLE_PROMPT_EXAMPLE_MD = `---
-
-# 프롬프트
-[목표]
-사용자의 최근 행동 로그(실시간이 아닌 방문 직전 로그)를 기반으로
-관심사를 환기시키는 "타이틀(25자 이내)"과 "서브타이틀(80자 이내)" 생성
-
-[입력 데이터]
-- last_action_type: (search | click | view)
-- last_action_keyword: (예: 오사카, 도쿄, 제주도 등)
-- last_action_product: (예: 오사카 00 호텔, 제주 렌터카 등, 없을 수 있음)
-- last_action_time: (방금 전 | 오늘 | 어제 | n일 전)
-- interest_profile: 사용자 관심사 요약 문장 (최대 80자)
-
-[출력 형식]
-- title: 25자 이내
-- subtitle: 80자 이내
-
-[생성 규칙]
-
-1. 타이틀 생성 규칙
-- 반드시 "시간 + 행동 + 대상" 구조로 생성
-- 말투는 친근하지만 과하지 않게
-- 느낌표 1개까지 허용
-- 예시 패턴:
-  - "{시간} {키워드}를 검색하셨네요!"
-  - "{시간} {상품명}을 살펴보셨어요!"
-  - "{시간} {지역} 여행을 찾아보셨군요!"
-
-- 우선순위
-  1) 상품 클릭 → 상품명 사용
-  2) 검색 → 키워드 사용
-  3) 기타 → 카테고리/지역 사용
-
-2. 서브타이틀 생성 규칙
-- interest_profile을 자연스럽게 풀어서 표현
-- 추천/유도 문장 포함
-- 부드러운 안내 톤 유지
-- 과장/광고성 표현 금지
-
-- 예시 패턴:
-  - "{관심사 요약}을 좋아하시는 고객님께 맞는 여행을 추천드릴게요"
-  - "{관심사 요약} 스타일의 상품을 모아봤어요"
-
-3. 공통 제약
-- 타이틀: 25자 이내
-- 서브타이틀: 80자 이내
-- 중복 표현 금지
-- 자연스러운 한국어 문장
-
-[출력 예시]
-
-title: 어제 오사카 호텔을 보셨네요!
-subtitle: 도심 접근성과 가성비 숙소를 선호하셔서 맞는 상품을 추천드릴게요
-
-title: 3일 전 제주 여행을 찾으셨군요!
-subtitle: 자연경관과 휴식을 중요하게 생각하셔서 여유로운 여행지를 모아봤어요`;
-
-/** 타이틀·서브타이틀 정책 공통 — 「프롬프트 예시」 접기 */
-function PromptExampleDisclosure({ markdown }: { markdown: string }) {
+/** `prompts/reservation-based-personalized-recommendation-prompt.md` 원문 — 코드 블록 스타일 `<pre>` */
+function ReservationPromptExampleDisclosure() {
   return (
     <details className="mt-3 min-w-0">
       <summary
@@ -529,7 +455,9 @@ function PromptExampleDisclosure({ markdown }: { markdown: string }) {
         className="mt-2 max-h-[min(26rem,70vh)] overflow-auto rounded-md border border-neutral-200/90 bg-neutral-950 p-3 text-left text-[11px] font-mono leading-relaxed text-neutral-100 shadow-inner [tab-size:2] sm:text-xs"
         tabIndex={0}
       >
-        {markdown}
+        <code className="block whitespace-pre-wrap break-words text-inherit">
+          {RESERVATION_BASED_PERSONALIZED_RECOMMENDATION_PROMPT_MD}
+        </code>
       </pre>
     </details>
   );
@@ -552,19 +480,6 @@ function GreetingMessagesExampleDisclosure() {
       </pre>
     </details>
   );
-}
-
-function TitlePolicyPromptDisclosure({
-  slideNoteNumber,
-}: {
-  slideNoteNumber: number;
-}) {
-  const md =
-    slideNoteNumber === 3
-      ? NOTE3_TITLE_PROMPT_EXAMPLE_MD
-      : TITLE_PROMPT_EXAMPLE_MD;
-
-  return <PromptExampleDisclosure markdown={md} />;
 }
 
 function CollapsibleBullets({
@@ -629,6 +544,9 @@ function Note3TravelerBullets({
       <CollapsibleBullets label={firstRecLabel}>
         <ul className={listClass}>
           <li>{firstRecBody}</li>
+          {slideNoteNumber >= 9 ? (
+            <li>{COLLAB_FILTERING_PLANNING_INTENT}</li>
+          ) : null}
         </ul>
       </CollapsibleBullets>
       {slideNoteNumber >= 3 && slideNoteNumber <= 5 ? (
@@ -653,7 +571,9 @@ function Note3TravelerBullets({
             <>
               <h3 className={SLIDE_NOTE_PANEL_H3}>타이틀 정책</h3>
               <ul className={SLIDE_NOTE_PANEL_UL}>
-                <li>최근 본 상품과 비슷한 상품이에요.</li>
+                {TITLE_POLICY_NOTE_9_BULLETS.map((line, i) => (
+                  <li key={`title-policy-note9-${i}`}>{line}</li>
+                ))}
               </ul>
             </>
           ) : (
@@ -667,11 +587,23 @@ function Note3TravelerBullets({
                 }
                 plainBullets={slideNoteNumber === 3}
               />
-              <TitlePolicyPromptDisclosure slideNoteNumber={slideNoteNumber} />
+              {slideNoteNumber === 3 ? (
+                <ReservationPromptExampleDisclosure />
+              ) : null}
             </>
           )
         ) : slideNoteNumber === 5 || slideNoteNumber === 8 || slideNoteNumber === 11 ? (
-          <h3 className={SLIDE_NOTE_PANEL_H3}>상품 정책</h3>
+          <>
+            <h3 className={SLIDE_NOTE_PANEL_H3}>상품 정책</h3>
+            <ul className={SLIDE_NOTE_PANEL_UL}>
+              {(slideNoteNumber === 8
+                ? PRODUCT_POLICY_BULLETS_NOTE_8
+                : PRODUCT_POLICY_BULLETS_DEFAULT
+              ).map((line, i) => (
+                <li key={`product-policy-${slideNoteNumber}-${i}`}>{line}</li>
+              ))}
+            </ul>
+          </>
         ) : (
           <>
             <h3 className={SLIDE_NOTE_PANEL_H3}>서브타이틀 정책</h3>
@@ -687,9 +619,7 @@ function Note3TravelerBullets({
             />
             {slideNoteNumber === 4 ? (
               <>
-                <PromptExampleDisclosure
-                  markdown={NOTE3_TITLE_PROMPT_EXAMPLE_MD}
-                />
+                <ReservationPromptExampleDisclosure />
                 <GreetingMessagesExampleDisclosure />
               </>
             ) : null}

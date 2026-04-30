@@ -21,6 +21,7 @@ import {
 import {
   buildSubtitleWithGreeting,
   getFirstRecommendBlockCopy,
+  RECENT_THIRD_BLOCK_FIXED_SUBTITLE_BODY,
 } from "@/lib/recent-sheet-copy";
 
 const CARD_IMG_W = 400;
@@ -39,8 +40,7 @@ const COPY_BLOCK_1_SUB =
   "후쿠오카 내 효율적인 이동 수단과 유럽 3개국 패키지 상품의 가격 및 구성을 비교하며, 여행의 실용성과 만족도를 동시에 추구하는 중이시군요. 상품을 추천해드릴까요?";
 
 const COPY_BLOCK_2_TITLE = "좀전에 찾아보신 후쿠오카 에어텔 상품!";
-const COPY_BLOCK_2_SUB =
-  "후쿠오카 에어텔 상품을 찾아보셨군요. 이 상품을 본 사용자들은 특히 30대 남성들이 함께 같이 본 상품들을 추천해드립니다. 고객님과 비슷한 또래의 고객님들이 많이 찾아본 상품들도 참고해보세요.";
+const COPY_BLOCK_2_SUB = RECENT_THIRD_BLOCK_FIXED_SUBTITLE_BODY;
 
 type LiveSaleCarouselProps = {
   /** 홈 드롭다운에서 선택한 타이틀·서브타이틀 (`outputdata.csv` 기반) — 맨 위 블록 */

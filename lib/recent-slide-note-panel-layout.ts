@@ -1,6 +1,6 @@
 /**
  * 공통 스타일 — #recent-slide-note-panel 안 슬라이드 노트 1~11 본문
- * 상단 제목은 h2, 그 아래 섹션 제목은 h3, 상세는 list-disc 불렛으로 통일합니다.
+ * 상단 제목은 h2, 그 아래 섹션 제목은 h3, 상세는 불릿 목록(::before)으로 통일합니다.
  */
 
 export const SLIDE_NOTE_PANEL_ROOT =
@@ -31,15 +31,22 @@ export const SLIDE_NOTE_PANEL_LEAD =
 
 /**
  * 정책·근거 등 상세 불렛 목록
- * `list-inside`: 스크롤 영역(overflow-y-auto)에서 `list-outside` 마커가 잘리는
- *   경우가 있어 패널 내 목록은 inside로 통일합니다.
+ * 네이티브 `list-disc`는 `li` 안에 블록·중첩 `ul`이 있을 때 마커가 사라지거나
+ * 한 줄로 붙어 보이는 경우가 있어, `::before`로 고정 불릿을 그립니다.
+ * (스크롤 영역·1~11번 패널 공통)
  */
+const SLIDE_NOTE_PANEL_UL_LI_BULLET =
+  "[&>li]:relative [&>li]:list-none [&>li]:pl-5 [&>li]:before:pointer-events-none [&>li]:before:absolute [&>li]:before:left-0 [&>li]:before:top-[0.5em] [&>li]:before:text-sm [&>li]:before:leading-none [&>li]:before:text-neutral-400 [&>li]:before:content-['•']";
+
 export const SLIDE_NOTE_PANEL_UL =
-  "m-0 list-inside list-disc space-y-2 pl-0 text-sm leading-relaxed text-neutral-700 marker:text-neutral-400";
+  `m-0 list-none space-y-2 pl-0 text-sm leading-relaxed text-neutral-700 ${SLIDE_NOTE_PANEL_UL_LI_BULLET}`;
 
 /** 상위 불렛 항목 직하위 상세(한 단계 들여쓰기) */
+const SLIDE_NOTE_PANEL_UL_NESTED_LI_BULLET =
+  "[&>li]:relative [&>li]:list-none [&>li]:pl-4 [&>li]:before:pointer-events-none [&>li]:before:absolute [&>li]:before:left-0 [&>li]:before:top-[0.48em] [&>li]:before:text-[13px] [&>li]:before:leading-none [&>li]:before:text-neutral-400 [&>li]:before:content-['•']";
+
 export const SLIDE_NOTE_PANEL_UL_NESTED =
-  "m-0 mt-1.5 list-inside list-disc space-y-1 border-none pl-0 text-[13px] leading-relaxed text-neutral-600 marker:text-neutral-400";
+  `m-0 mt-1.5 list-none space-y-1 border-none pl-0 text-[13px] leading-relaxed text-neutral-600 ${SLIDE_NOTE_PANEL_UL_NESTED_LI_BULLET}`;
 
 /** details summary — 시각적으로 h3과 동일 계층 */
 export const SLIDE_NOTE_PANEL_DISCLOSURE_SUMMARY =
