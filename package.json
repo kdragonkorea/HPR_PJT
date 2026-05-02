@@ -5,6 +5,8 @@
   "scripts": {
     "dev": "next dev",
     "dev:clean": "rm -rf .next && next dev",
+    "sync:reservation-prompt": "node scripts/sync-reservation-prompt-to-lib.mjs",
+    "prebuild": "npm run sync:reservation-prompt",
     "prestart": "node scripts/check-next-build.mjs",
     "build": "next build",
     "start": "next start",
