@@ -309,8 +309,15 @@ const SUBTITLE_POLICY_ITEMS_NOTE_10: { label: string; body: ReactNode }[] = [
   },
 ];
 
-/** 노트 5·11 — 상품 정책(첫·세 번째 추천 가로 캐러셀) */
-const PRODUCT_POLICY_BULLETS_DEFAULT = [
+/** 노트 5 — 상품 정책(첫 번째 추천 가로 캐러셀) */
+const PRODUCT_POLICY_BULLETS_NOTE_5 = [
+  "상품추천 에이전트는 서브타이틀 내용을 기반으로 ‘초개인화 Phase 1’ 단계에서 적합한 상품을 검색하고 제공합니다.",
+  "상품 추천은 ‘지역명’, ‘테마’, ‘일정’, ‘가격대’ 네 가지 요소를 중심으로 이루어집니다.",
+  "에이전트는 사용자가 로그인하거나 방문한 시점을 기준으로 작동합니다.",
+] as const;
+
+/** 노트 11 — 상품 정책(세 번째 추천 가로 캐러셀) */
+const PRODUCT_POLICY_BULLETS_NOTE_11 = [
   "검색홈 서비스와 동일 구조로 생략합니다.",
 ] as const;
 
@@ -598,7 +605,9 @@ function Note3TravelerBullets({
             <ul className={SLIDE_NOTE_PANEL_UL}>
               {(slideNoteNumber === 8
                 ? PRODUCT_POLICY_BULLETS_NOTE_8
-                : PRODUCT_POLICY_BULLETS_DEFAULT
+                : slideNoteNumber === 5
+                  ? PRODUCT_POLICY_BULLETS_NOTE_5
+                  : PRODUCT_POLICY_BULLETS_NOTE_11
               ).map((line, i) => (
                 <li key={`product-policy-${slideNoteNumber}-${i}`}>{line}</li>
               ))}
