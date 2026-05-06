@@ -11,12 +11,13 @@ type RecentPageProps = {
   };
 };
 
-type MockUserId = "A" | "B" | "C" | "D" | "E";
+type MockUserId = "A" | "F" | "B" | "C" | "D" | "E";
 
 function normalizeUserId(raw: string | string[] | undefined): MockUserId {
   const value = Array.isArray(raw) ? (raw[0] ?? "A") : (raw ?? "A");
   const normalized = value.toUpperCase();
   if (
+    normalized === "F" ||
     normalized === "B" ||
     normalized === "C" ||
     normalized === "D" ||
@@ -30,6 +31,7 @@ function normalizeUserId(raw: string | string[] | undefined): MockUserId {
 /** 홈 페르소나별 최근 본 타임라인 유무 (목업) */
 const USER_SCENARIO: Record<MockUserId, { hasRecentRecords: boolean }> = {
   A: { hasRecentRecords: true }, // 여행 경험자
+  F: { hasRecentRecords: false }, // 과거 여행자 — 예약은 있으나 최근 탐색로그 없음
   B: { hasRecentRecords: true }, // 여행 탐색자
   C: { hasRecentRecords: false }, // 신규 가입자
   D: { hasRecentRecords: true }, // 비회원 탐색자 (구 C 시나리오)

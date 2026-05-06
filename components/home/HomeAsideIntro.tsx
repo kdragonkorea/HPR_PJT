@@ -22,6 +22,12 @@ export function HomeAsideIntro() {
                     scope="col"
                     className="whitespace-nowrap px-2 py-2 font-semibold text-neutral-900"
                   >
+                    번호
+                  </th>
+                  <th
+                    scope="col"
+                    className="whitespace-nowrap px-2 py-2 font-semibold text-neutral-900"
+                  >
                     명칭
                   </th>
                   <th
@@ -46,71 +52,89 @@ export function HomeAsideIntro() {
                     scope="col"
                     className="whitespace-nowrap px-2 py-2 font-semibold text-neutral-900"
                   >
-                    분석로그
+                    탐색로그
                   </th>
                 </tr>
               </thead>
               <tbody>
                 <tr className="border-b border-neutral-100">
+                  <td className="whitespace-nowrap px-2 py-2 text-center tabular-nums">1</td>
                   <th scope="row" className="whitespace-nowrap px-2 py-2 font-medium text-neutral-900">
-                    (A) 여행 경험자
+                    여행 경험자
                   </th>
                   <td className="px-2 py-2 leading-snug">
-                    하나투어 여행을 예약 후 여행을 다녀온 경험이 있는 로그인 사용자
+                    최근 1년 내 예약이력이 있고, 최근에도 여행 상품을 탐색한 로그인 사용자
                   </td>
-                  <td className="whitespace-nowrap px-2 py-2">로그인</td>
+                  <td className="whitespace-nowrap px-2 py-2 tabular-nums">Yes</td>
                   <td className="whitespace-nowrap px-2 py-2 tabular-nums">Yes</td>
                   <td className="whitespace-nowrap px-2 py-2 tabular-nums">Yes</td>
                 </tr>
                 <tr className="border-b border-neutral-100">
+                  <td className="whitespace-nowrap px-2 py-2 text-center tabular-nums">2</td>
                   <th scope="row" className="whitespace-nowrap px-2 py-2 font-medium text-neutral-900">
-                    (B) 여행 탐색자
+                    과거 여행자
                   </th>
                   <td className="px-2 py-2 leading-snug">
-                    하나투어 예약여부를 알 수 없지만, 여행 탐색 기록이 있는 로그인
-                    사용자
+                    최근 1년 내 예약이력은 있지만, 최근에는 여행 상품을 탐색하지 않은 로그인 사용자
                   </td>
-                  <td className="whitespace-nowrap px-2 py-2">로그인</td>
+                  <td className="whitespace-nowrap px-2 py-2 tabular-nums">Yes</td>
+                  <td className="whitespace-nowrap px-2 py-2 tabular-nums">Yes</td>
+                  <td className="whitespace-nowrap px-2 py-2 tabular-nums">No</td>
+                </tr>
+                <tr className="border-b border-neutral-100">
+                  <td className="whitespace-nowrap px-2 py-2 text-center tabular-nums">3</td>
+                  <th scope="row" className="whitespace-nowrap px-2 py-2 font-medium text-neutral-900">
+                    여행 탐색자
+                  </th>
+                  <td className="px-2 py-2 leading-snug">
+                    최근 1년 내 예약이력은 없지만, 최근 여행 상품을 탐색한 로그인 사용자
+                  </td>
+                  <td className="whitespace-nowrap px-2 py-2 tabular-nums">Yes</td>
                   <td className="whitespace-nowrap px-2 py-2 tabular-nums">No</td>
                   <td className="whitespace-nowrap px-2 py-2 tabular-nums">Yes</td>
                 </tr>
                 <tr className="border-b border-neutral-100">
+                  <td className="whitespace-nowrap px-2 py-2 text-center tabular-nums">4</td>
                   <th scope="row" className="whitespace-nowrap px-2 py-2 font-medium text-neutral-900">
-                    (C) 신규 가입자
+                    신규 가입자
                   </th>
                   <td className="px-2 py-2 leading-snug">
-                    하나투어 가입 후 로그인된 사용자이지만 아직 여행 탐색 기록이 없는
-                    로그인 사용자
+                    최근 1년 내 예약이력도 없고, 최근 여행 상품 탐색도 없는 로그인 사용자
                   </td>
-                  <td className="whitespace-nowrap px-2 py-2">로그인</td>
+                  <td className="whitespace-nowrap px-2 py-2 tabular-nums">Yes</td>
                   <td className="whitespace-nowrap px-2 py-2 tabular-nums">No</td>
                   <td className="whitespace-nowrap px-2 py-2 tabular-nums">No</td>
                 </tr>
                 <tr className="border-b border-neutral-100">
+                  <td className="whitespace-nowrap px-2 py-2 text-center tabular-nums">5</td>
                   <th scope="row" className="whitespace-nowrap px-2 py-2 font-medium text-neutral-900">
-                    (D) 비회원 탐색자
+                    비회원 탐색자
                   </th>
                   <td className="px-2 py-2 leading-snug">
-                    회원 여부를 알 수 없지만 여행 탐색 기록이 있는 비로그인 사용자
+                    로그인하지 않았지만, 최근 여행 상품을 탐색한 사용자
                   </td>
-                  <td className="whitespace-nowrap px-2 py-2">비로그인</td>
+                  <td className="whitespace-nowrap px-2 py-2 tabular-nums">No</td>
                   <td className="whitespace-nowrap px-2 py-2 tabular-nums">No</td>
                   <td className="whitespace-nowrap px-2 py-2 tabular-nums">Yes</td>
                 </tr>
                 <tr>
+                  <td className="whitespace-nowrap px-2 py-2 text-center tabular-nums">6</td>
                   <th scope="row" className="whitespace-nowrap px-2 py-2 font-medium text-neutral-900">
-                    (E) 첫 방문자
+                    첫 방문자
                   </th>
                   <td className="px-2 py-2 leading-snug">
-                    회원 여부를 알 수 없는 막 들어온 비로그인 사용자
+                    로그인하지 않았고, 최근 여행 상품 탐색 기록도 없는 사용자
                   </td>
-                  <td className="whitespace-nowrap px-2 py-2">비로그인</td>
+                  <td className="whitespace-nowrap px-2 py-2 tabular-nums">No</td>
                   <td className="whitespace-nowrap px-2 py-2 tabular-nums">No</td>
                   <td className="whitespace-nowrap px-2 py-2 tabular-nums">No</td>
                 </tr>
               </tbody>
             </table>
           </div>
+          <p className="mt-3 text-xs leading-relaxed text-neutral-600">
+            <strong className="font-semibold text-neutral-700">탐색로그</strong>는 초개인화 Phase1 에서 정의한 (검색, 탐색, 상세페이지 유입, 챗봇 입력어 등) 로그 입니다.
+          </p>
         </div>
       </div>
     </aside>

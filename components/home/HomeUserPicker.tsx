@@ -4,7 +4,7 @@ import Link from "next/link";
 
 type CopyOptionLite = { id: string; title: string };
 
-type MockUserId = "A" | "B" | "C" | "D" | "E";
+type MockUserId = "A" | "F" | "B" | "C" | "D" | "E";
 
 const PERSONAS: {
   userId: MockUserId;
@@ -12,11 +12,12 @@ const PERSONAS: {
   /** A만 맞춤 카피 폼 + 제출 */
   hasCopyForm: boolean;
 }[] = [
-  { userId: "A", title: "(A) 여행 경험자", hasCopyForm: true },
-  { userId: "B", title: "(B) 여행 탐색자", hasCopyForm: false },
-  { userId: "C", title: "(C) 신규 가입자", hasCopyForm: false },
-  { userId: "D", title: "(D) 비회원 탐색자", hasCopyForm: false },
-  { userId: "E", title: "(E) 첫 방문자", hasCopyForm: false },
+  { userId: "A", title: "1. 여행 경험자", hasCopyForm: true },
+  { userId: "F", title: "2. 과거 여행자", hasCopyForm: false },
+  { userId: "B", title: "3. 여행 탐색자", hasCopyForm: false },
+  { userId: "C", title: "4. 신규 가입자", hasCopyForm: false },
+  { userId: "D", title: "5. 비회원 탐색자", hasCopyForm: false },
+  { userId: "E", title: "6. 첫 방문자", hasCopyForm: false },
 ];
 
 type HomeUserPickerProps = {
